@@ -1,0 +1,49 @@
+def afd(cadena):
+    estado = "q0"
+
+    for simbolo in cadena:
+        if estado == "q0":
+            if simbolo == "0":
+                estado = "q1"
+            elif simbolo == "1":
+                estado = "q2"
+            else:
+                return False
+
+        elif estado == "q1":
+            if simbolo == "1":
+                estado = "q3"
+            else:
+                return False
+
+        elif estado == "q2":
+            if simbolo == "0":
+                estado = "q3"
+            else:
+                return False
+
+        elif estado == "q3":
+            # q3 no tiene transiciones salientes
+            return False
+
+    return estado == "q3"
+
+
+print("AFD que acepta exactamente las cadenas 01 y 10")
+print("Escribe 'salir' para terminar\n")
+
+while True:
+    cadena = input("Ingresa una cadena binaria: ")
+
+    if cadena.lower() == "salir":
+        print("Fin de la simulación")
+        break
+
+    if not all(c in "01" for c in cadena):
+        print("Cadena inválida (solo 0 y 1)\n")
+        continue
+
+    if afd(cadena):
+        print("Cadena ACEPTADA\n")
+    else:
+        print("Cadena RECHAZADA\n")
